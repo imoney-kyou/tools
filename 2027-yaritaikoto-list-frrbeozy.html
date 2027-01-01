@@ -216,8 +216,16 @@ body.op-on{overflow:hidden}
 .sentmsg{margin:0;text-align:center;font-weight:700;font-size:14px;color:#A92A21}
 .sentmsg:empty{display:none}
 .band{text-align:center}
-.band p{margin:0;background:var(--shu);color:#fff;font:800 min(25px,6.5vw)/1.45 var(--min);padding:14px 6px 16px;border-radius:2px;white-space:nowrap}
-.band small{display:block;font-size:min(18px,4.8vw);margin-bottom:2px}
+.bd{background:var(--shu);color:#fff;border-radius:2px;padding:16px 12px 15px}
+.bd p{margin:0;font:800 min(25px,6.6vw)/1.45 var(--min);white-space:nowrap}
+.bd small{display:block;font-size:min(16px,4.3vw)}
+.bd ul{list-style:none;margin:12px 0 12px;padding:0;display:grid;gap:6px}
+.bd li{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;color:var(--ai);border-radius:2px;padding:10px 12px;font-size:min(15.5px,4.1vw);font-weight:700;line-height:1.4;white-space:nowrap}
+.bd li b{font:800 1em/1.4 var(--min);color:var(--shu)}
+.bd li span{text-align:right;font-size:1.1em}
+.bd li i{display:block;font-style:normal;font-size:.72em;color:var(--sub);line-height:1.5}
+.bd li.done{opacity:.6}
+.bd .nt{font-size:min(19px,5.1vw)}
 .band svg{display:block;width:54px;height:60px;margin:12px auto 0;animation:yajiMove 1.2s ease-in-out infinite}
 .band path{fill:none;stroke:var(--shu);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;animation:yajiOn 1.2s linear infinite}
 .band path:nth-child(2){animation-delay:.2s}
@@ -270,13 +278,13 @@ const CONFIG = {
   // セミナー案内。上から順に見て、until（日本時間）より前の最初のものを出す。「|」は改行してよい位置
   SEMINAR: [
     { until: "2027-01-02T20:00:00+09:00",   // 1/2 20時の発表まで
-      band: ["2027年のやりたいを叶えるのが", "1/16・17のライブセミナー"],
+      band: true,
       head: ["叶える具体的なやり方は", "セミナーで！"],
       title: ["詳細は", "1月2日（土）夜8時", "を待っててね！"],
       lead: "オプチャで発表するよ",
       button: "オプチャに登録する" },
     { until: "2027-01-18T00:00:00+09:00",   // 発表のあと〜セミナー当日
-      band: ["2027年のやりたいを叶えるのが", "1/16・17のライブセミナー"],
+      band: true,
       head: ["叶える具体的なやり方は", "セミナーで！"],
       title: "",
       lead: "セミナーの案内は、|オプチャで見てね",
@@ -287,6 +295,21 @@ const CONFIG = {
       lead: "お金のことは、|オプチャで|一緒に話そう",
       button: "オプチャに登録する" }
   ],
+  // 赤い帯（上の band: true の間だけ出る）。end を過ぎた回は「終了」になる
+  BAND: {
+    small: "2027年のやりたいを叶える", title: "1月にやる3つの豪華企画",
+    rows: [
+      { date: "1/9（土）", sub: "人気のあの人と", name: "コラボライブ", end: "2027-01-10T00:00:00+09:00" },
+      { date: "1/10（日）", sub: "さらに、もう1人のあの人と", name: "コラボライブ", end: "2027-01-11T00:00:00+09:00" },
+      { date: "1/16（土）・17（日）", sub: "きょうの", name: "ライブセミナー", end: "2027-01-18T00:00:00+09:00" }
+    ],
+    // 上から順に見て、until より前の最初の言葉を出す
+    notes: [
+      { until: "2027-01-02T00:00:00+09:00", text: "内容は、明日発表するよ！" },
+      { until: "2027-01-02T20:00:00+09:00", text: "内容は、今夜8時に発表するよ！" },
+      { until: "", text: "内容は、オプチャで見てね！" }
+    ]
+  },
   // 書き込みは2つ。picks は「迷ったらタップ」の選択肢（9文字くらいまで）
   ASKS: [
     { no: "一", head: "叶えたいこと", q: "2027年、|叶えたいことは？", ex: "自由に書いてね",
@@ -408,7 +431,7 @@ screens[4] = () => `${topBar()}
   <p class="savemsg kp" id="saveMsg" role="status"></p>
   <a class="linebtn sub" href="${esc(CONFIG.OPCHAT_URL)}" target="_blank" rel="noopener"><span>オプチャに貼りにいく</span></a>
 </div>
-${SEM.band ? `<div class="band"><p><small>${esc(SEM.band[0])}</small>${esc(SEM.band[1])}</p><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M10 8l20 14 20-14"/><path d="M10 26l20 14 20-14"/><path d="M10 44l20 14 20-14"/></svg></div>` : ""}
+${SEM.band ? `<div class="band"><div class="bd"><p><small>${esc(CONFIG.BAND.small)}</small>${esc(CONFIG.BAND.title)}</p><ul>${CONFIG.BAND.rows.map(w => `<li class="${now < new Date(w.end) ? "" : "done"}"><b>${esc(w.date)}</b><span><i>${esc(w.sub)}</i>${esc(w.name)}${now < new Date(w.end) ? "" : "（終了）"}</span></li>`).join("")}</ul><p class="nt">${esc(CONFIG.BAND.notes.find(x => !x.until || now < new Date(x.until)).text)}</p></div><svg viewBox="0 0 60 66" aria-hidden="true"><path d="M10 8l20 14 20-14"/><path d="M10 26l20 14 20-14"/><path d="M10 44l20 14 20-14"/></svg></div>` : ""}
 ${semCard()}
 <div class="nav"><button class="btn" style="flex:1" data-go="back">戻って直す</button></div>
 ${footer()}`;
