@@ -101,7 +101,9 @@ button,input{font:inherit;color:inherit}
 .sem .hd img{width:80px;height:80px;object-fit:contain;object-position:bottom;display:block;flex:none}
 .sem .hd h3{font:800 min(24px,6.4vw)/1.4 var(--min);letter-spacing:.04em;margin:0;padding-bottom:10px;white-space:nowrap}
 .sem .hd small{display:block;font-size:min(15px,4vw);letter-spacing:0}
-.sem .semt{font:800 min(21px,5.6vw)/1.6 var(--min);color:var(--shu);margin-bottom:8px;text-wrap:balance}
+.sem .semt{font-family:var(--min);font-weight:800;color:var(--shu);background:var(--shu-soft);border:2px solid var(--shu);border-radius:2px;padding:14px 4px 15px;margin-bottom:14px;white-space:nowrap}
+.sem .semt b{display:block;font-size:min(30px,7.6vw);line-height:1.4;font-weight:800}
+.sem .semt small{display:block;font-size:min(18px,4.8vw);line-height:1.5}
 .sem .when{font-weight:700;font-size:14.5px;text-wrap:balance}
 .linebtn{display:flex;align-items:center;justify-content:center;background:var(--line);color:#fff;text-decoration:none;font-weight:800;font-size:15.5px;border-radius:2px;padding:14px 10px;margin-top:14px;line-height:1.45;text-align:center;min-height:50px}
 .linebtn span{text-wrap:balance;word-break:keep-all}
@@ -270,8 +272,8 @@ const CONFIG = {
     { until: "2027-01-02T20:00:00+09:00",   // 1/2 20時の発表まで
       band: ["2027年のやりたいを叶えるのが", "1/16・17のライブセミナー"],
       head: ["叶える具体的なやり方は", "セミナーで！"],
-      title: "案内は1/2（土）夜8時",
-      lead: "オプチャに登録して|待っててね！",
+      title: ["詳細は", "1月2日（土）夜8時", "を待っててね！"],
+      lead: "オプチャで発表するよ",
       button: "オプチャに登録する" },
     { until: "2027-01-18T00:00:00+09:00",   // 発表のあと〜セミナー当日
       band: ["2027年のやりたいを叶えるのが", "1/16・17のライブセミナー"],
@@ -381,7 +383,7 @@ screens[3] = () => askScreen(1);
 function semCard() {
   return `<div class="card sem">
     <div class="hd"><img src="${ICON.good}" alt=""><h3><small>${esc(SEM.head[0])}</small>${esc(SEM.head[1])}</h3></div>
-    ${SEM.title ? `<p class="semt">${wb(SEM.title)}</p>` : ""}
+    ${SEM.title ? `<p class="semt"><small>${esc(SEM.title[0])}</small><b>${esc(SEM.title[1])}</b><small>${esc(SEM.title[2])}</small></p>` : ""}
     <p class="when">${wb(SEM.lead)}</p>
     <a class="linebtn" href="${esc(CONFIG.OPCHAT_URL)}" target="_blank" rel="noopener"><span>${wb(SEM.button)}</span></a>
     <p class="small" style="margin-top:10px">オープンチャット<wbr>「きょうのお得サロン」</p>
