@@ -170,7 +170,7 @@ const CONFIG = {
         about: ["30代・1児のママ", "貯金4万6千円からスタートして、資産1,500万円に", "「使わずに貯める」から「使って増やす」に考え方を変えた人だよ"] } },
     { id: "live3", no: "第三弾", kind: "", me: true,
       head: "きょうの無料|シークレットセミナー", short: "1/16（土）|1/17（日）", date: "1月16日（土）・17日（日）", time: "21時〜",
-      // 決まったら入れる。空のあいだは「セミナーの内容は、明日20時に発表！」と出る（1/2に見せる前提の言葉。1/3になったら直す）
+      // 決まったら入れる。空のあいだは「セミナーの内容は、近日このオプチャで発表！」と出る
       title: "" }
   ]
 };
@@ -183,7 +183,7 @@ const IG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function liveCard(L) {
   const main = L.banner
     ? `<img class="bn" src="${L.banner}" width="1000" height="563" alt="${esc(L.title.replace("|", " "))}">`
-    : `<div class="soon"><span>${L.title ? br(L.title) : "セミナーの内容は、<br>明日20時に発表！<small>オプチャで待っててね</small>"}</span><img src="${ICON.me}" alt=""></div>`;
+    : `<div class="soon"><span>${L.title ? br(L.title) : "セミナーの内容は、<br>近日このオプチャで<br>発表！<small>楽しみに待っててね</small>"}</span><img src="${ICON.me}" alt=""></div>`;
   // who＝インスタの名前欄の言葉。about＝本人が公開している自己紹介から（こはるさん＝インスタ、なつさん＝note）。fol＝1/2にきょうから聞いた数
   const ig = L.ig ? `<div class="who"><span class="tag">${esc(L.ig.name)}はこんな人</span>
       <p class="catch">${br(L.ig.who)}</p>
@@ -233,7 +233,7 @@ ${CONFIG.LIVES.filter(L => !L.me).map(liveCard).join("")}
 ${CONFIG.LIVES.filter(L => L.me).map(liveCard).join("")}
 <footer>
   <div class="note">
-    <p>2027年1月2日時点の予定です。変わるときはオプチャでお知らせします。時刻は日本時間です。</p>
+    <p>2027年1月2日時点の予定です。<br>変わるときはオプチャでお知らせします。</p>
   </div>
   <div class="credit"><img src="${ICON.credit}" alt="">きょう（i-money）</div>
   <div class="endnami" aria-hidden="true"></div>
