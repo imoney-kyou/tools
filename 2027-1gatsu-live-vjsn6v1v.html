@@ -79,10 +79,10 @@ b,strong{font-weight:800}
 .live .hd h2{font:800 min(24px,6.4vw)/1.35 var(--min);letter-spacing:.02em;margin:0;white-space:nowrap}
 .live .hd h2.lg{font-size:min(21px,4.9vw);letter-spacing:0}
 .bn{display:block;width:calc(100% + 24px);margin:0 -12px 12px;height:auto;border-radius:4px}
-.soon{display:flex;align-items:center;justify-content:center;gap:12px;margin:0 -8px 14px;padding:12px 10px 0;border:1px solid var(--kin);border-radius:4px;background:#FDF6E6;font:800 min(18px,4.8vw)/1.5 var(--min)}
-.soon img{width:96px;height:96px;object-fit:contain;object-position:bottom;display:block;flex:none}
+.soon{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 -8px;padding:0 4px;font:800 min(20px,5.3vw)/1.5 var(--min)}
+.soon img{width:108px;height:108px;object-fit:contain;object-position:bottom;display:block;flex:none;align-self:flex-end;margin-bottom:-5px}
 .soon span{padding-bottom:12px}
-@media (max-width:359px){.soon{gap:6px}.soon img{width:76px;height:76px}}
+@media (max-width:359px){.soon{gap:6px}.soon img{width:88px;height:88px}}
 .soon small{display:block;font-size:.8em;color:var(--shu)}
 .common{text-align:center;outline:0;padding:16px 14px;background:var(--card)}
 .common .t{font:800 13px/1.5 var(--min);letter-spacing:.08em;color:#8A6420;margin:0 0 4px}
@@ -102,7 +102,7 @@ b,strong{font-weight:800}
 .igbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #8E221A}
 .igbtn svg{width:21px;height:21px;flex:none}
 /* 先行予約券：絵はChatGPTに作らせたもの（先行予約券_ChatGPT/ticket_a.png）。上を光が流れる */
-.tkwrap{margin:0 -14px 20px;text-align:center}
+.tkwrap{position:relative;margin:0 -14px 20px;text-align:center}
 .tksh{filter:drop-shadow(0 5px 7px rgba(110,75,15,.3))}
 .ticket{position:relative;overflow:hidden;aspect-ratio:1000/386;background:var(--tk) center/100% 100% no-repeat;-webkit-mask:var(--tk) center/100% 100% no-repeat;mask:var(--tk) center/100% 100% no-repeat}
 .card .tkwrap p{margin:10px 0 0;font-size:min(15px,3.9vw);font-weight:800;line-height:1.5}
@@ -183,7 +183,7 @@ const IG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wi
 function liveCard(L) {
   const main = L.banner
     ? `<img class="bn" src="${L.banner}" width="1000" height="563" alt="${esc(L.title.replace("|", " "))}">`
-    : `<div class="soon"><img src="${ICON.me}" alt=""><span>${L.title ? br(L.title) : "セミナーの内容は、<br>明日20時に発表！<small>オプチャで待っててね</small>"}</span></div>`;
+    : `<div class="soon"><span>${L.title ? br(L.title) : "セミナーの内容は、<br>明日20時に発表！<small>オプチャで待っててね</small>"}</span><img src="${ICON.me}" alt=""></div>`;
   // who＝インスタの名前欄の言葉。about＝本人が公開している自己紹介から（こはるさん＝インスタ、なつさん＝note）。fol＝1/2にきょうから聞いた数
   const ig = L.ig ? `<div class="who"><span class="tag">${esc(L.ig.name)}はこんな人</span>
       <p class="catch">${br(L.ig.who)}</p>
